@@ -877,6 +877,13 @@ namespace FamiStudio
             }
         }
 
+        public void ResetChannelScroll()
+        {
+            lastChannelScrollX = -1;
+            lastChannelScrollY = -1;
+            lastChannelZoom = -1;
+        }
+
         public bool RestoreChannelScroll()
         {
             if (Platform.IsMobile && lastChannelScrollX >= 0 && lastChannelScrollY >= 0 && lastChannelZoom > 0)
@@ -884,6 +891,7 @@ namespace FamiStudio
                 scrollX = lastChannelScrollX;
                 scrollY = lastChannelScrollY;
                 zoom = lastChannelZoom;
+                ResetChannelScroll();
                 return true;
             }
             else if (Platform.IsDesktop && lastChannelZoom > 0)
@@ -1100,9 +1108,7 @@ namespace FamiStudio
             zoom = DefaultChannelZoom;
             scrollX = 0;
             scrollY = 0;
-            lastChannelScrollX = -1;
-            lastChannelScrollY = -1;
-            lastChannelZoom = -1;
+            ResetChannelScroll();
             StartEditChannel(channelIdx);
         }
 
