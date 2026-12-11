@@ -571,6 +571,10 @@ namespace FamiStudio
         private void SetHighlightedPattern(PatternLocation location)
         {
             highlightLocation = location;
+
+            // Updates scroll for the piano roll on mobile.
+            if (Platform.IsMobile)
+                PatternClicked?.Invoke(location.ChannelIndex, location.PatternIndex, false);
         }
 
         private void ClearHighlightedPatern()

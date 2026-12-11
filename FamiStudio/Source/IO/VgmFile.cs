@@ -917,7 +917,7 @@ namespace FamiStudio
                                 return constant ? volume : apuDecayVolume[channel];
                             }
 
-                            case NotSoFatso.STATE_DUTYCYCLE: return (apuRegister[0x0e] & 0x80) >> 8;
+                            case NotSoFatso.STATE_DUTYCYCLE: return (apuRegister[0x0e] & 0x80) >> 7;
                             case NotSoFatso.STATE_PERIOD: return apuRegister[0x0e] & 0xf;
                             }
                             break;

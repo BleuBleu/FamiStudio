@@ -401,7 +401,6 @@ namespace FamiStudio
                 }
             }
 
-            serializer.Project.UnmapUnusedSamples();
             serializer.Project.EnsureAllFoldersExist(FolderType.Instrument);
             serializer.Project.ConditionalSortInstruments();
 
