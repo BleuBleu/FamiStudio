@@ -1276,6 +1276,9 @@
     <Content Include="Localization\FamiStudio.zho.ini">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>                            
+    <Content Include="Localization\FamiStudio.pol.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>                            
   </ItemGroup>  
   <ItemGroup>
     <Content Include="..\LICENSE">

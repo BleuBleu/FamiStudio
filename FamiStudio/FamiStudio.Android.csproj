@@ -1154,6 +1154,7 @@
     <EmbeddedResource Include="Localization\FamiStudio.rus.ini" WithCulture="false" />
     <EmbeddedResource Include="Localization\FamiStudio.spa.ini" WithCulture="false" />
     <EmbeddedResource Include="Localization\FamiStudio.zho.ini" WithCulture="false" />
+    <EmbeddedResource Include="Localization\FamiStudio.pol.ini" WithCulture="false" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\Setup\Demo Songs\*.fms">
