@@ -24,7 +24,8 @@ namespace FamiStudio
             "ZHO",
             "DEU",
             "RUS",
-            "KOR"
+            "KOR",
+            "POL"
         };
 
         public static string[] LanguageNames = new[]
@@ -35,7 +36,8 @@ namespace FamiStudio
             "中文 (简体)",
             "Deutsch",
             "Русский",
-            "한국어"
+            "한국어",
+            "Polski"
         };
 
         static Localization()
