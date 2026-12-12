@@ -4,6 +4,18 @@ Version history / release notes for each release.
 
 To download older versions or view the release dates, please visit the [Github Releases](https://github.com/BleuBleu/FamiStudio/releases) page.
 
+## Version 4.5.5 (Hotfix)
+
+This is a 100% community-contributed release. All changes are by Steo, unless otherwise noted.
+
+Changes/Fixes:
+
+* Fixed issue where unused DPCM mappings were unintentionally cleared during certain paste operations
+* Fixed issue where VGM imports would not use periodic noise mode
+* Fixed issue on mobile where going to the piano roll would sometimes use incorrect scroll coordinates
+* Updated launch script on MacOS to try to detect dotnet in various locations (Thanks Caterpie Lyon!)
+* Added Polish translation (Thanks ZbyMal!)
+
 ## Version 4.5.4 (Hotfix)
 
 This is a 100% community-contributed release. All changes are by Steo, unless otherwise noted.
