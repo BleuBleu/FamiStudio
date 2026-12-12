@@ -1,11 +1,3 @@
-4.5.5
-=====
-- Fixed issue where unused DPCM mappings were unintentionally cleared during certain paste operations
-- Fixed issue where VGM imports would not use periodic noise mode
-- Fixed issue on mobile where going to the piano roll would sometimes use incorrect scroll coordinates
-- Updated launch script on MacOS to try to detect dotnet in various locations (Thanks Caterpie Lyon!)
-- Added Polish translation (Thanks ZbyMal!)
-
 Linux notes 
 =========== 
 - When slow startup in VM : dbus-launch --exit-with-session mono FamiStudio.exe 
