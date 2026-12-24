@@ -1400,6 +1400,14 @@ namespace FamiStudio
             WriteControllerChangeEvent(channel, 0x06, range);
         }
 
+        // Always computed from the start of the slide. Adding a rounded step every frame would drift
+        // away from the target, and could go past the 14-bit range of the pitch wheel and wrap around.
+        private static int GetSlidePitchWheel(int semitones, int pitchWheelRange, int frame, int slideDuration)
+        {
+            var ratio = semitones / (double)pitchWheelRange * frame / slideDuration;
+            return Utils.Clamp(8192 + (int)Math.Round(ratio * 8192), 0, 16383);
+        }
+
         private void WriteControlTrack(out List<int> patternStartTick)
         {
             bytes.AddRange(Encoding.ASCII.GetBytes("MTrk"));
@@ -1486,9 +1494,9 @@ namespace FamiStudio
             var channel = song.Channels[channelIdx];
             var volume = 127;
 
-            var slidePitch = 0;
+            var slideSemitones = 0;
+            var slideDuration = 0;
             var slideNumFrames = 0;
-            var slideStep = 0;
             var slideNeedReset = false;
 
             var lastInstrument = (Instrument)null;
@@ -1516,15 +1524,11 @@ namespace FamiStudio
 
                         if (slideNumFrames > 0)
                         {
-                            slidePitch += slideStep;
                             slideNumFrames--;
 
                             WriteVarLen(tick - lastEventTick);
-                            WritePitchWheelEvent(sourceIdx, slidePitch);
+                            WritePitchWheelEvent(sourceIdx, GetSlidePitchWheel(slideSemitones, pitchWheelRange, slideDuration - slideNumFrames, slideDuration));
                             lastEventTick = tick;
-
-                            if (slideNumFrames == 0)
-                                slideNeedReset = true;
                         }
 
                         if (note == null)
@@ -1552,6 +1556,7 @@ namespace FamiStudio
                                 WriteVarLen(tick - lastEventTick);
                                 WritePitchWheelEvent(sourceIdx, 8192);
                                 lastEventTick = tick;
+                                slideNumFrames = 0;
                                 slideNeedReset = false;
                             }
 
@@ -1569,22 +1574,13 @@ namespace FamiStudio
 
                             if (note.IsSlideNote && slideToPitchWheel)
                             {
-                                var slideDuration = channel.GetSlideNoteDuration(new NoteLocation(p, time));
-                                var semitones = note.SlideNoteTarget - note.Value;
-
-                                if (semitones < 0 && semitones < -pitchWheelRange)
-                                    semitones = -pitchWheelRange;
-                                else if (semitones > 0 && semitones > pitchWheelRange)
-                                    semitones = pitchWheelRange;
-
-                                var stepStepFloat = semitones / (float)pitchWheelRange / slideDuration;
-
-                                slideStep = Utils.Clamp((int)Math.Round(stepStepFloat * 8192), -8192, 8191);
-                                slidePitch = 8192 + slideStep;
+                                slideDuration = channel.GetSlideNoteDuration(new NoteLocation(p, time));
+                                slideSemitones = Utils.Clamp(note.SlideNoteTarget - note.Value, -pitchWheelRange, pitchWheelRange);
                                 slideNumFrames = slideDuration - 1;
+                                slideNeedReset = true;
 
                                 WriteVarLen(tick - lastEventTick);
-                                WritePitchWheelEvent(sourceIdx, slidePitch);
+                                WritePitchWheelEvent(sourceIdx, GetSlidePitchWheel(slideSemitones, pitchWheelRange, 1, slideDuration));
                                 lastEventTick = tick;
                             }
 
@@ -1604,7 +1600,7 @@ namespace FamiStudio
             if (lastActiveNote >= 0)
             {
                 WriteVarLen(tick - lastEventTick);
-                WriteNoteEvent(false, channelIdx, lastActiveNote, 127);
+                WriteNoteEvent(false, sourceIdx, lastActiveNote, 127);
                 lastEventTick = tick;
                 lastActiveNote = -1;
             }
@@ -1639,7 +1635,7 @@ namespace FamiStudio
                 .Where(x => x.Channel.HasAnyPatternInstances)
                 .ToList();
 
-            WriteHeaderChunk(usedChannels.Count);
+            WriteHeaderChunk(Math.Min(usedChannels.Count, 16));
             WriteControlTrack(out var patternInfos);
 
             var channel = 0;
